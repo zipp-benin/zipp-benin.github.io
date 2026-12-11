@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- Remplacé par la valeur de --base-href au moment de `flutter build web` (par défaut « / »). -->
+  <base href="/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Zipp — repas, produits et colis livrés à Cotonou.">
+  <meta name="theme-color" content="#FFD60A">
+
+  <!-- iPhone : « Ajouter à l'écran d'accueil » ouvre Zipp comme une app -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Zipp">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <title>Zipp</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body { margin: 0; height: 100%; background: #FFD60A; }
+    /* Écran jaune affiché pendant le chargement de l'app */
+    #chargement {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 18px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #14120F;
+    }
+    #chargement .logo { font-size: 64px; font-weight: 800; letter-spacing: -0.04em; }
+    #chargement .barres { width: 120px; }
+    #chargement .barres span { display: block; height: 8px; border-radius: 4px; margin: 6px 0 0 auto;
+      animation: vitesse 1.2s ease-in-out infinite; }
+    #chargement .barres span:nth-child(1) { width: 100%; background: #14120F; }
+    #chargement .barres span:nth-child(2) { width: 60%; background: #FF5A1F; animation-delay: .15s; }
+    @keyframes vitesse { 0%, 100% { transform: translateX(0); opacity: 1; } 50% { transform: translateX(-14px); opacity: .6; } }
+  </style>
+</head>
+<body>
+  <div id="chargement" aria-label="Chargement de Zipp">
+    <div class="logo">zipp</div>
+    <div class="barres"><span></span><span></span></div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var e = document.getElementById('chargement');
+      if (e) e.remove();
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
